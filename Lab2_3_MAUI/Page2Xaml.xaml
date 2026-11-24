@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab2_3_MAUI.Page2Xaml"
+             Title="Page 2">
+    <ContentPage.Content>
+        <StackLayout Spacing="20"
+                     Padding="20, 200"
+                     BackgroundColor="Yellow">
+            <Button x:Name="nextButton"
+                    HeightRequest="200"
+                    Text="Переход вперёд"
+                    TextColor="Black"
+                    FontSize="40"
+                    FontAttributes="Bold"
+                    VerticalOptions="Center"
+                    BackgroundColor="Azure"
+                    Clicked="OnNextPageButtonClicked" />
+            <Button x:Name="previousButton"
+                    HeightRequest="200"
+                    Text="Переход назад"
+                    TextColor="Black"
+                    FontSize="40"
+                    FontAttributes="Bold"
+                    VerticalOptions="Center"
+                    BackgroundColor="Magenta"
+                    Clicked="OnPreviousPageButtonClicked" />
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

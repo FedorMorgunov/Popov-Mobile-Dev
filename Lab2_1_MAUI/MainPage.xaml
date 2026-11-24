@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab2_1_MAUI.MainPage"
+             Title="Linx_ContentPage"
+             BackgroundColor="Yellow"
+             Padding="20">
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20,0"
+            Spacing="15">
+            <Image
+                x:Name="img"
+                Source="linx.png"
+                HeightRequest="150"
+                WidthRequest="150"
+                Aspect="AspectFit" />
+            <Label
+                Text="Красивая рысечка"
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="Center"
+                FontSize="25"
+                FontAttributes="Bold"
+                TextColor="Red" />
+            <Label
+                Text="Зоопарк"
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="Center"
+                FontSize="25"
+                FontAttributes="Bold"
+                TextColor="Red" />
+            <Button
+                Clicked="OnPlus"
+                BackgroundColor="Teal"
+                Text="Увеличить рысечку"
+                FontAttributes="Bold"
+                TextColor="Black"
+                FontSize="25" />
+            <Button
+                Clicked="OnMinus"
+                BackgroundColor="Magenta"
+                Text="Уменьшить рысечку"
+                FontAttributes="Bold"
+                TextColor="Black"
+                FontSize="25" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

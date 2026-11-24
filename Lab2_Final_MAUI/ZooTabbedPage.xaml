@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<TabbedPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            xmlns:local="clr-namespace:Lab2_Final_MAUI"
+            x:Class="Lab2_Final_MAUI.ZooTabbedPage"
+            BarBackgroundColor="{StaticResource Brand}"
+            BarTextColor="White"
+            SelectedTabColor="{StaticResource Accent}"
+            UnselectedTabColor="#CCFBF1">
+    <!-- Первая вкладка — команда; вкладки с животными добавляются в коде из ZooData -->
+    <local:TeamPage />
+</TabbedPage>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Lab2_4_MAUI"
+             x:Class="Lab2_4_MAUI.Page1"
+             Title="Шимпанзе"
+             IconImageSource="monkeyicon.png">
+    <StackLayout Padding="5, 25">
+        <Label Text="Шимпанзе"
+               FontAttributes="Bold"
+               FontSize="20"
+               HorizontalOptions="Center" />
+        <Image Source="shimpanzee.png"
+               WidthRequest="200"
+               HeightRequest="200" />
+        <StackLayout Padding="50, 10">
+            <StackLayout Orientation="Horizontal">
+                <Label Text="Family: "
+                       HorizontalOptions="Fill" />
+                <Label Text="Hominidae"
+                       FontAttributes="Bold"
+                       FontSize="15" />
+            </StackLayout>
+            <StackLayout Orientation="Horizontal">
+                <Label Text="Subfamily: "
+                       HorizontalOptions="Fill" />
+                <Label Text="Homininae"
+                       FontAttributes="Bold"
+                       FontSize="15" />
+            </StackLayout>
+            <StackLayout Orientation="Horizontal">
+                <Label Text="Tribe: "
+                       HorizontalOptions="Fill" />
+                <Label Text="Panini"
+                       FontAttributes="Bold"
+                       FontSize="15" />
+            </StackLayout>
+            <StackLayout Orientation="Horizontal">
+                <Label Text="Genus: "
+                       HorizontalOptions="Fill" />
+                <Label Text="Pan"
+                       FontAttributes="Bold"
+                       FontSize="15" />
+            </StackLayout>
+        </StackLayout>
+    </StackLayout>
+</ContentPage>

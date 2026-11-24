@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Lab2_4_MAUI"
+             x:Class="Lab2_4_MAUI.Page3"
+             Title="Тамарин"
+             IconImageSource="monkeyicon.png">
+    <StackLayout Padding="5, 25">
+        <Label Text="Тамарин"
+               FontAttributes="Bold"
+               FontSize="20"
+               HorizontalOptions="Center" />
+        <Image Source="tamarin.png"
+               WidthRequest="200"
+               HeightRequest="200" />
+        <StackLayout Padding="50, 10">
+            <StackLayout Orientation="Horizontal">
+                <Label Text="Family: "
+                       HorizontalOptions="Fill" />
+                <Label Text="Callitrichidae"
+                       FontAttributes="Bold"
+                       FontSize="15" />
+            </StackLayout>
+            <StackLayout Orientation="Horizontal">
+                <Label Text="Subfamily: "
+                       HorizontalOptions="Fill" />
+                <Label Text="Отсутствует"
+                       FontAttributes="Bold"
+                       FontSize="15" />
+            </StackLayout>
+            <StackLayout Orientation="Horizontal">
+                <Label Text="Tribe: "
+                       HorizontalOptions="Fill" />
+                <Label Text="Отсутствует"
+                       FontAttributes="Bold"
+                       FontSize="15" />
+            </StackLayout>
+            <StackLayout Orientation="Horizontal">
+                <Label Text="Genus: "
+                       HorizontalOptions="Fill" />
+                <Label Text="Saguinus"
+                       FontAttributes="Bold"
+                       FontSize="15" />
+            </StackLayout>
+        </StackLayout>
+    </StackLayout>
+</ContentPage>

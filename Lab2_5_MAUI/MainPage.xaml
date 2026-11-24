@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Lab2_5_MAUI"
+             xmlns:viewmodels="clr-namespace:Lab2_5_MAUI"
+             x:Class="Lab2_5_MAUI.MainPage"
+             Title="Пример CarouselView"
+             x:DataType="viewmodels:AnimalsViewModel">
+
+    <ContentPage.BindingContext>
+        <viewmodels:AnimalsViewModel />
+    </ContentPage.BindingContext>
+
+    <CarouselView ItemsSource="{Binding Animals}">
+        <CarouselView.ItemTemplate>
+            <DataTemplate x:DataType="models:Animal">
+                <StackLayout>
+                    <Border Stroke="DarkGray"
+                            StrokeThickness="5"
+                            StrokeShape="RoundRectangle 25"
+                            Margin="5, 150"
+                            HeightRequest="360"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                        <StackLayout BackgroundColor="Beige"
+                                     Padding="0,30">
+                            <Label Text="{Binding Name}"
+                                   TextColor="Black"
+                                   FontAttributes="Bold"
+                                   FontSize="20"
+                                   HorizontalOptions="Center" />
+                            <Image Source="{Binding Foto}"
+                                   Aspect="Fill"
+                                   HeightRequest="180"
+                                   WidthRequest="180"
+                                   HorizontalOptions="Center" />
+                            <Label Text="{Binding Location}"
+                                   TextColor="Black"
+                                   HorizontalOptions="Center"
+                                   FontSize="20"
+                                   FontAttributes="Bold" />
+                            <Label Text="{Binding Details}"
+                                   TextColor="Black"
+                                   FontSize="20"
+                                   FontAttributes="Italic"
+                                   HorizontalOptions="Center" />
+                        </StackLayout>
+                    </Border>
+                </StackLayout>
+            </DataTemplate>
+        </CarouselView.ItemTemplate>
+    </CarouselView>
+</ContentPage>

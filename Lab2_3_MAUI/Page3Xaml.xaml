@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab2_3_MAUI.Page3Xaml"
+             Title="Page 3">
+    <ContentPage.Content>
+        <StackLayout Spacing="20"
+                     Padding="20, 50"
+                     BackgroundColor="LightPink">
+            <Button x:Name="previousButton"
+                    HeightRequest="150"
+                    Text="Переход назад"
+                    TextColor="Black"
+                    FontSize="40"
+                    FontAttributes="Bold"
+                    VerticalOptions="Center"
+                    BackgroundColor="Orange"
+                    Clicked="OnPreviousPageButtonClicked" />
+            <Button x:Name="rootButton"
+                    HeightRequest="150"
+                    Text="К корневой"
+                    TextColor="Black"
+                    FontSize="40"
+                    FontAttributes="Bold"
+                    VerticalOptions="Center"
+                    BackgroundColor="LightGray"
+                    Clicked="OnRootPageButtonClicked" />
+            <Button x:Name="insertButton"
+                    HeightRequest="150"
+                    Text="Вставка"
+                    TextColor="Black"
+                    FontSize="40"
+                    FontAttributes="Bold"
+                    VerticalOptions="Center"
+                    BackgroundColor="Olive"
+                    Clicked="OnInsertPageButtonClicked" />
+            <Button x:Name="removeButton"
+                    HeightRequest="150"
+                    Text="Удаление"
+                    TextColor="Black"
+                    FontSize="40"
+                    FontAttributes="Bold"
+                    VerticalOptions="Center"
+                    BackgroundColor="LightGreen"
+                    Clicked="OnRemovePageButtonClicked" />
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

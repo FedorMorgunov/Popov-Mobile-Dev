@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Lab2_Final_MAUI"
+             x:Class="Lab2_Final_MAUI.AnimalPage"
+             x:DataType="local:ZooAnimal">
+
+    <!-- Основной макет — Grid из 5 строк:
+         0 баннер команды, 1 фото, 2 сведения, 3 кнопки масштаба, 4 миниатюры -->
+    <Grid RowDefinitions="Auto,*,Auto,Auto,Auto"
+          RowSpacing="10"
+          Padding="0,0,0,12">
+
+        <local:TeamBanner Grid.Row="0" />
+
+        <Border Grid.Row="1"
+                Margin="16,0"
+                MinimumHeightRequest="160"
+                BackgroundColor="White"
+                Stroke="{StaticResource Brand}"
+                StrokeThickness="3"
+                StrokeShape="RoundRectangle 24">
+            <Image x:Name="img"
+                   Source="{Binding Foto}"
+                   Aspect="AspectFit"
+                   Margin="12" />
+        </Border>
+
+        <Border Grid.Row="2"
+                Margin="16,0"
+                Padding="14,10"
+                BackgroundColor="White"
+                Stroke="{StaticResource Ink}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16">
+            <Grid ColumnDefinitions="Auto,*"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                  ColumnSpacing="12"
+                  RowSpacing="4">
+                <Label Grid.ColumnSpan="2"
+                       Text="{Binding Name}"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Ink}"
+                       HorizontalTextAlignment="Center" />
+                <Label Grid.Row="1" Text="Обитает:" TextColor="#475569" FontSize="16" />
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding Location}"
+                       TextColor="{StaticResource Ink}" FontSize="16" FontAttributes="Bold" />
+                <Label Grid.Row="2" Text="Family:" TextColor="#475569" FontSize="16" />
+                <Label Grid.Row="2" Grid.Column="1" Text="{Binding Family}"
+                       TextColor="{StaticResource Ink}" FontSize="16" FontAttributes="Bold" />
+                <Label Grid.Row="3" Text="Genus:" TextColor="#475569" FontSize="16" />
+                <Label Grid.Row="3" Grid.Column="1" Text="{Binding Genus}"
+                       TextColor="{StaticResource Ink}" FontSize="16" FontAttributes="Bold" />
+                <Label Grid.Row="4" Grid.ColumnSpan="2" Text="{Binding Details}"
+                       TextColor="{StaticResource Ink}" FontSize="16" FontAttributes="Italic"
+                       HorizontalTextAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <!-- Масштабирование фото через свойство Scale (как в задаче 1) -->
+        <Grid Grid.Row="3"
+              Margin="16,0"
+              ColumnDefinitions="*,*,Auto"
+              ColumnSpacing="10">
+            <Button Text="Увеличить"
+                    Clicked="OnPlus"
+                    BackgroundColor="Teal"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="18" />
+            <Button Grid.Column="1"
+                    Text="Уменьшить"
+                    Clicked="OnMinus"
+                    BackgroundColor="Magenta"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="18" />
+            <Button Grid.Column="2"
+                    Text="1:1"
+                    Clicked="OnReset"
+                    BackgroundColor="{StaticResource Ink}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="18" />
+        </Grid>
+
+        <!-- Миниатюры: привязываемый макет (BindableLayout), коллекция задаётся в коде -->
+        <ScrollView Grid.Row="4"
+                    Orientation="Horizontal"
+                    Margin="16,0">
+            <HorizontalStackLayout x:Name="thumbs"
+                                   Spacing="10">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="local:ZooAnimal">
+                        <Border WidthRequest="68"
+                                HeightRequest="68"
+                                BackgroundColor="White"
+                                Stroke="{StaticResource Brand}"
+                                StrokeThickness="3"
+                                StrokeShape="RoundRectangle 12">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnThumbTapped" />
+                            </Border.GestureRecognizers>
+                            <Image Source="{Binding Foto}"
+                                   Aspect="AspectFill" />
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </HorizontalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

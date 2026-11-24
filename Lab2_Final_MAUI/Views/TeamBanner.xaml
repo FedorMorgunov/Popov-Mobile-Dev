@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Баннер команды: показывается вверху каждой вкладки (не в свойстве Title) -->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:team="clr-namespace:LabShared"
+             x:Class="Lab2_Final_MAUI.TeamBanner">
+    <Border BackgroundColor="{StaticResource Night}"
+            StrokeThickness="0"
+            Padding="14,8">
+        <Grid ColumnDefinitions="6,*"
+              ColumnSpacing="12">
+            <BoxView Color="{StaticResource Accent}"
+                     CornerRadius="3" />
+            <VerticalStackLayout Grid.Column="1"
+                                 Spacing="2"
+                                 VerticalOptions="Center">
+                <Label Text="{x:Static team:TeamInfo.MembersInline}"
+                       TextColor="{StaticResource Accent}"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       LineBreakMode="WordWrap" />
+                <Label Text="{x:Static team:TeamInfo.Group}"
+                       TextColor="White"
+                       FontSize="15"
+                       FontAttributes="Bold" />
+            </VerticalStackLayout>
+        </Grid>
+    </Border>
+</ContentView>

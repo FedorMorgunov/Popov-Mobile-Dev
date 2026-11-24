@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab2_2_MAUI.ReminderPage"
+             Title="Страница напоминаний"
+             BackgroundColor="Orange">
+
+    <Label Text="Подробности о напоминаниях"
+           BackgroundColor="Cyan"
+           FontAttributes="Bold"
+           TextColor="Red"
+           HorizontalOptions="Center"
+           FontSize="30"
+           VerticalOptions="Center"
+           VerticalTextAlignment="Center"
+           HorizontalTextAlignment="Center" />
+
+</ContentPage>

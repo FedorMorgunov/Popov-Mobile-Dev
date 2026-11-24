@@ -1,21 +1,29 @@
 namespace LabShared
 {
     /// <summary>
-    /// Данные команды. Файл подключён ссылкой (Link) во все 7 проектов,
-    /// поэтому правка здесь меняет баннер сразу во всех приложениях.
+    /// Данные команды. Файл подключён ссылкой (Link) в проекты Lab1 и в итоговое
+    /// приложение Lab2_Final_MAUI, поэтому правка здесь меняет ФИО и группу сразу везде.
     /// В XAML значения выводятся через расширение разметки x:Static.
     /// </summary>
     public static class TeamInfo
     {
-        // TODO: впишите номер группы и состав команды (до 4 человек)
-        public static string Group => "Группа: XXXX-00-00";
-
-        public static string Members => string.Join("\n", new[]
+        // TODO: впишите состав команды (до 4 человек): «Фамилия И.О.»
+        public static string[] MemberNames => new[]
         {
             "Моргунов Ф.",
             "Фамилия И.О.",
             "Фамилия И.О.",
             "Фамилия И.О.",
-        });
+        };
+
+        public static string GroupNumber => "15.27Д-БИ06/25м";
+
+        public static string Group => "Группа: " + GroupNumber;
+
+        /// <summary>ФИО в столбик (баннер Lab1).</summary>
+        public static string Members => string.Join("\n", MemberNames);
+
+        /// <summary>ФИО в одну строку через запятую (баннер Lab2).</summary>
+        public static string MembersInline => string.Join(", ", MemberNames);
     }
 }
