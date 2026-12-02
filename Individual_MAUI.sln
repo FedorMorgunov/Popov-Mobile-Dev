@@ -1,0 +1,47 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ind19_Geocoding_MAUI", "Ind19_Geocoding_MAUI\Ind19_Geocoding_MAUI.csproj", "{57DC13F2-C70E-5E30-AA7A-442AB14A3591}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ind15_Barometer_MAUI", "Ind15_Barometer_MAUI\Ind15_Barometer_MAUI.csproj", "{D93E9005-C0F0-55E0-9C95-0B7F2B32D840}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ind13_DeviceInfo_MAUI", "Ind13_DeviceInfo_MAUI\Ind13_DeviceInfo_MAUI.csproj", "{41C15322-CFBA-5020-AF50-C640C87D146C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ind04_Launcher_MAUI", "Ind04_Launcher_MAUI\Ind04_Launcher_MAUI.csproj", "{536E8C66-CF1B-53FA-855C-5BC9D682ECBE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{57DC13F2-C70E-5E30-AA7A-442AB14A3591}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{57DC13F2-C70E-5E30-AA7A-442AB14A3591}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{57DC13F2-C70E-5E30-AA7A-442AB14A3591}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{57DC13F2-C70E-5E30-AA7A-442AB14A3591}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{57DC13F2-C70E-5E30-AA7A-442AB14A3591}.Release|Any CPU.Build.0 = Release|Any CPU
+		{57DC13F2-C70E-5E30-AA7A-442AB14A3591}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{D93E9005-C0F0-55E0-9C95-0B7F2B32D840}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D93E9005-C0F0-55E0-9C95-0B7F2B32D840}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D93E9005-C0F0-55E0-9C95-0B7F2B32D840}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{D93E9005-C0F0-55E0-9C95-0B7F2B32D840}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D93E9005-C0F0-55E0-9C95-0B7F2B32D840}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D93E9005-C0F0-55E0-9C95-0B7F2B32D840}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{41C15322-CFBA-5020-AF50-C640C87D146C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{41C15322-CFBA-5020-AF50-C640C87D146C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{41C15322-CFBA-5020-AF50-C640C87D146C}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{41C15322-CFBA-5020-AF50-C640C87D146C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{41C15322-CFBA-5020-AF50-C640C87D146C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{41C15322-CFBA-5020-AF50-C640C87D146C}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{536E8C66-CF1B-53FA-855C-5BC9D682ECBE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{536E8C66-CF1B-53FA-855C-5BC9D682ECBE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{536E8C66-CF1B-53FA-855C-5BC9D682ECBE}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{536E8C66-CF1B-53FA-855C-5BC9D682ECBE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{536E8C66-CF1B-53FA-855C-5BC9D682ECBE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{536E8C66-CF1B-53FA-855C-5BC9D682ECBE}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

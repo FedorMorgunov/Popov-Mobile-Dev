@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ind13_DeviceInfo_MAUI.MainPage"
+             Title="Сведения об устройстве"
+             BackgroundColor="{StaticResource PageBg}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <!-- Шапка: номер задания и автор -->
+            <Border BackgroundColor="{StaticResource Accent}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16,12">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Индивидуальное задание № 13 · класс DeviceInfo"
+                           TextColor="White" FontSize="16" FontAttributes="Bold" />
+                    <Label Text="Катаргин · группа 15.27Д-БИ06/25м"
+                           TextColor="White" FontSize="15" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Крупная сводка: тип устройства -->
+            <Border Style="{StaticResource Card}" BackgroundColor="{StaticResource AccentSoft}">
+                <VerticalStackLayout Spacing="4">
+                    <Label x:Name="SummaryTitle"
+                           FontSize="26" FontAttributes="Bold"
+                           TextColor="{StaticResource Accent}"
+                           HorizontalTextAlignment="Center" />
+                    <Label x:Name="SummaryText"
+                           FontSize="16" TextColor="{StaticResource Ink}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Все свойства DeviceInfo.Current: таблица заполняется в коде -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Свойства DeviceInfo.Current" Style="{StaticResource CardTitle}" />
+                    <Grid x:Name="PropertiesGrid"
+                          ColumnDefinitions="Auto,*"
+                          ColumnSpacing="14"
+                          RowSpacing="8" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Проверки из документации: IsAndroid, Idiom, DeviceType -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Проверки" Style="{StaticResource CardTitle}" />
+                    <Label x:Name="PlatformCheckLabel" Style="{StaticResource Value}" />
+                    <Label x:Name="IdiomCheckLabel" Style="{StaticResource Value}" />
+                    <Label x:Name="VirtualCheckLabel" Style="{StaticResource Value}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="Обновить" Clicked="OnRefreshClicked" />
+                <Button Grid.Column="1"
+                        Text="Копировать отчёт"
+                        BackgroundColor="{StaticResource Muted}"
+                        Clicked="OnCopyClicked" />
+            </Grid>
+
+            <Label x:Name="StatusLabel" Style="{StaticResource Hint}" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

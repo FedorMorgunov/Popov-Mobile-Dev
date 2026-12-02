@@ -2,8 +2,49 @@
 
 | Задание | Решение | Тема |
 |---|---|---|
+| [Индивидуальные задания команды «Звёздочки»](#индивидуальные-задания--команда-звёздочки) | `Individual_MAUI.sln` | Barometer, Geocoding, DeviceInfo, Launcher + отчёты |
 | [Задание 2](#задание-2--пользовательский-интерфейс-страницы-и-макеты) | `Lab2_MAUI.sln` | Страницы (ContentPage, FlyoutPage, NavigationPage, TabbedPage), CarouselView, макеты |
 | [Лабораторная работа 1](#лабораторная-работа-1--net-maui-xaml-привязки-и-расширения-разметки) | `Lab1_MAUI_XAML.sln` | XAML: привязки и расширения разметки |
+
+---
+
+# Индивидуальные задания — команда «Звёздочки»
+
+Решение `Individual_MAUI.sln`: 4 приложения .NET MAUI (Visual Studio 2022/2026, .NET 9). Отчёты — в папке [`Reports`](Reports)
+в форматах Word (`.docx`, для правки и сдачи) и PDF (открывается прямо на GitHub).
+
+| № | Студент | Класс | Проект | Отчёт | Где показывать |
+|---|---|---|---|---|---|
+| 15 | Исмаилова | `Barometer` | `Ind15_Barometer_MAUI` | [docx](Reports/Report_15_Barometer_Ismailova.docx) · [pdf](Reports/Report_15_Barometer_Ismailova.pdf) | Эмулятор Android |
+| 19 | Моргунов Ф. | `Geocoding` | `Ind19_Geocoding_MAUI` | [docx](Reports/Report_19_Geocoding_Morgunov.docx) · [pdf](Reports/Report_19_Geocoding_Morgunov.pdf) | Эмулятор Android |
+| 13 | Катаргин | `DeviceInfo` | `Ind13_DeviceInfo_MAUI` | [docx](Reports/Report_13_DeviceInfo_Katargin.docx) · [pdf](Reports/Report_13_DeviceInfo_Katargin.pdf) | Windows Machine и Android |
+| 4 | Тагиров | `Launcher` | `Ind04_Launcher_MAUI` | [docx](Reports/Report_04_Launcher_Tagirov.docx) · [pdf](Reports/Report_04_Launcher_Tagirov.pdf) | Windows Machine и Android |
+
+## Что умеет каждое приложение
+
+- **Barometer** — включение/выключение датчика с выбором `SensorSpeed`, давление в гПа и мм рт. ст., «погода» по шкале барометра,
+  высота по барометрической формуле, статистика (мин/макс). Без датчика — понятное сообщение.
+- **Geocoding** — адрес → координаты (`GetLocationsAsync`), координаты → адрес (`GetPlacemarksAsync`, таблица свойств `Placemark`),
+  расстояние между двумя адресами (`Location.CalculateDistance`).
+- **DeviceInfo** — все свойства `DeviceInfo.Current`, проверки платформы / форм-фактора / эмулятора из документации, копирование отчёта в буфер.
+- **Launcher** — `CanOpenAsync` / `OpenAsync` / `TryOpenAsync`, готовые примеры URI для Android и Windows, открытие созданного файла `note.txt`, журнал действий.
+
+## Как запустить
+
+1. Получить свежий код (`git pull` или «Git → Извлечь» в VS; первый раз — клонирование, как описано в разделе Задания 2).
+2. Открыть **`Individual_MAUI.sln`** → ПКМ по своему проекту → «Назначить запускаемым проектом».
+3. Выбрать устройство и нажать F5:
+   - **Barometer** — эмулятор Android. Давление меняется в эмуляторе: «…» (Extended controls) → Virtual sensors → Additional sensors → **Pressure**.
+     У большинства ПК барометра нет, на Windows Machine будет «Поддерживается: Нет».
+   - **Geocoding** — эмулятор Android (нужен интернет). На Windows службе геокодирования нужен ключ Bing Maps
+     (по документации; вписывается в `MauiProgram.cs`). Новые бесплатные ключи Microsoft не выдаёт, поэтому без ключа приложение покажет сообщение об ошибке.
+   - **DeviceInfo**, **Launcher** — работают и на Windows Machine, и на Android.
+
+## Перед сдачей — доделать в отчёте
+
+- **Вставить снимки экрана**: в отчётах оставлены рамки «Вставьте снимок экрана…» с подписями рисунков (что именно снять — указано в рамке).
+- Дописать инициалы на титульном листе, ФИО преподавателя в строке «Проверил».
+- Сохранить `.docx` → «Файл → Сохранить как → PDF», заменить PDF в папке `Reports`.
 
 ---
 
@@ -36,8 +77,8 @@
 
 ## Перед сдачей — вписать команду (один раз)
 
-Открыть `Shared/TeamInfo.cs` и заменить `Фамилия И.О.` на ФИО участников (до 4 человек).
-Номер группы уже указан: `15.27Д-БИ06/25м`. Этот же файл используют и проекты Лабораторной работы 1.
+Команда «Звёздочки» уже вписана в `Shared/TeamInfo.cs`: Моргунов Ф., Исмаилова, Катаргин, Тагиров; группа `15.27Д-БИ06/25м`.
+Осталось добавить инициалы (требование — «фамилия и инициалы»). Этот же файл используют и проекты Лабораторной работы 1.
 
 ## Как запустить
 

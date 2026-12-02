@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ind04_Launcher_MAUI.MainPage"
+             Title="Запуск приложений"
+             BackgroundColor="{StaticResource PageBg}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <!-- Шапка: номер задания и автор -->
+            <Border BackgroundColor="{StaticResource Accent}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16,12">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Индивидуальное задание № 4 · класс Launcher"
+                           TextColor="White" FontSize="16" FontAttributes="Bold" />
+                    <Label Text="Тагиров · группа 15.27Д-БИ06/25м"
+                           TextColor="White" FontSize="15" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 1. Открытие произвольного URI -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="1. Открыть URI" Style="{StaticResource CardTitle}" />
+                    <Label Text="Схема URI определяет, какое приложение откроет ОС: https — браузер, mailto — почта, tel — набор номера…"
+                           Style="{StaticResource Hint}" />
+                    <Entry x:Name="UriEntry"
+                           Placeholder="Например, https://www.rea.ru"
+                           Text="https://www.rea.ru" />
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <Button Text="CanOpen" Clicked="OnCanOpenClicked" />
+                        <Button Grid.Column="1" Text="Open" Clicked="OnOpenClicked" />
+                        <Button Grid.Column="2" Text="TryOpen" Clicked="OnTryOpenClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 2. Готовые схемы URI (список зависит от платформы, заполняется в коде) -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="2. Готовые примеры" Style="{StaticResource CardTitle}" />
+                    <Label Text="Нажмите — URI подставится в поле и откроется через TryOpenAsync"
+                           Style="{StaticResource Hint}" />
+                    <FlexLayout x:Name="PresetsLayout"
+                                Wrap="Wrap"
+                                JustifyContent="Start"
+                                AlignItems="Start" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 3. Открытие файла приложением по умолчанию -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="3. Открыть файл" Style="{StaticResource CardTitle}" />
+                    <Label Text="Текст сохраняется в файл note.txt и открывается приложением, назначенным для .txt (OpenFileRequest)"
+                           Style="{StaticResource Hint}" />
+                    <Editor x:Name="FileEditor"
+                            HeightRequest="100"
+                            TextColor="{StaticResource Ink}"
+                            Text="Привет от класса Launcher! Этот файл создан приложением .NET MAUI." />
+                    <Button Text="Создать файл и открыть" Clicked="OnOpenFileClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Журнал действий -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Журнал" Style="{StaticResource CardTitle}" />
+                    <Label x:Name="LogLabel"
+                           Text="Пока ничего не открывали."
+                           FontSize="13"
+                           TextColor="{StaticResource Ink}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

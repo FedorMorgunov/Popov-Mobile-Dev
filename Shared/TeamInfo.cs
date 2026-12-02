@@ -7,13 +7,13 @@ namespace LabShared
     /// </summary>
     public static class TeamInfo
     {
-        // TODO: впишите состав команды (до 4 человек): «Фамилия И.О.»
+        // Команда «Звёздочки». TODO: добавьте инициалы участников — «Фамилия И.О.»
         public static string[] MemberNames => new[]
         {
             "Моргунов Ф.",
-            "Фамилия И.О.",
-            "Фамилия И.О.",
-            "Фамилия И.О.",
+            "Исмаилова",
+            "Катаргин",
+            "Тагиров",
         };
 
         public static string GroupNumber => "15.27Д-БИ06/25м";

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ind15_Barometer_MAUI.MainPage"
+             Title="Барометр"
+             BackgroundColor="{StaticResource PageBg}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <!-- Шапка: номер задания и автор -->
+            <Border BackgroundColor="{StaticResource Accent}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16,12">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Индивидуальное задание № 15 · класс Barometer"
+                           TextColor="White" FontSize="16" FontAttributes="Bold" />
+                    <Label Text="Исмаилова · группа 15.27Д-БИ06/25м"
+                           TextColor="White" FontSize="15" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Состояние датчика -->
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto"
+                      ColumnSpacing="12" RowSpacing="6">
+                    <Label Grid.ColumnSpan="2" Text="Датчик" Style="{StaticResource CardTitle}" />
+                    <Label Grid.Row="1" Text="Поддерживается (IsSupported):" Style="{StaticResource Key}" />
+                    <Label Grid.Row="1" Grid.Column="1" x:Name="SupportedLabel" Style="{StaticResource Value}" />
+                    <Label Grid.Row="2" Text="Мониторинг (IsMonitoring):" Style="{StaticResource Key}" />
+                    <Label Grid.Row="2" Grid.Column="1" x:Name="MonitoringLabel" Style="{StaticResource Value}" />
+                </Grid>
+            </Border>
+
+            <!-- Текущее давление -->
+            <Border Style="{StaticResource Card}" BackgroundColor="{StaticResource AccentSoft}">
+                <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                    <Label Text="Атмосферное давление" Style="{StaticResource CardTitle}"
+                           HorizontalTextAlignment="Center" />
+                    <Label x:Name="PressureLabel" Text="— гПа"
+                           FontSize="44" FontAttributes="Bold"
+                           TextColor="{StaticResource Accent}"
+                           HorizontalTextAlignment="Center" />
+                    <Label x:Name="MmHgLabel" Text="— мм рт. ст."
+                           FontSize="20" TextColor="{StaticResource Ink}"
+                           HorizontalTextAlignment="Center" />
+                    <Label x:Name="WeatherLabel" Text="Нажмите «Включить барометр»"
+                           FontSize="18" FontAttributes="Bold" TextColor="{StaticResource Ink}"
+                           HorizontalTextAlignment="Center" />
+                    <Label x:Name="AltitudeLabel" Style="{StaticResource Hint}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Управление -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Управление" Style="{StaticResource CardTitle}" />
+                    <Label Text="Скорость опроса датчика (SensorSpeed):" Style="{StaticResource Key}" />
+                    <Picker x:Name="SpeedPicker" TextColor="{StaticResource Ink}" />
+                    <Button x:Name="ToggleButton"
+                            Text="Включить барометр"
+                            Clicked="OnToggleClicked" />
+                    <Label x:Name="ErrorLabel" TextColor="{StaticResource Danger}"
+                           FontSize="14" IsVisible="False" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Статистика измерений -->
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                      ColumnSpacing="12" RowSpacing="6">
+                    <Label Grid.ColumnSpan="2" Text="Статистика" Style="{StaticResource CardTitle}" />
+                    <Label Grid.Row="1" Text="Получено показаний:" Style="{StaticResource Key}" />
+                    <Label Grid.Row="1" Grid.Column="1" x:Name="CountLabel" Text="0" Style="{StaticResource Value}" />
+                    <Label Grid.Row="2" Text="Минимум, гПа:" Style="{StaticResource Key}" />
+                    <Label Grid.Row="2" Grid.Column="1" x:Name="MinLabel" Text="—" Style="{StaticResource Value}" />
+                    <Label Grid.Row="3" Text="Максимум, гПа:" Style="{StaticResource Key}" />
+                    <Label Grid.Row="3" Grid.Column="1" x:Name="MaxLabel" Text="—" Style="{StaticResource Value}" />
+                    <Button Grid.Row="4" Grid.ColumnSpan="2"
+                            Text="Сбросить статистику"
+                            BackgroundColor="{StaticResource Muted}"
+                            Clicked="OnResetClicked" />
+                </Grid>
+            </Border>
+
+            <Label Style="{StaticResource Hint}"
+                   Text="На Android-эмуляторе давление меняется в «Extended controls» → «Virtual sensors» → «Additional sensors» → «Pressure». У большинства ПК барометра нет — тогда IsSupported = Нет." />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

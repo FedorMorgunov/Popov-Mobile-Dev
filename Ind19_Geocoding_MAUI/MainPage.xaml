@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ind19_Geocoding_MAUI.MainPage"
+             Title="Геокодирование"
+             BackgroundColor="{StaticResource PageBg}">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Индикатор выполнения запроса к службе геокодирования -->
+        <ActivityIndicator x:Name="Busy"
+                           Grid.Row="0"
+                           IsRunning="False"
+                           IsVisible="False"
+                           Color="{StaticResource Accent}"
+                           HeightRequest="4" />
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16" Spacing="14">
+
+                <!-- Шапка: номер задания и автор -->
+                <Border BackgroundColor="{StaticResource Accent}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="16,12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Индивидуальное задание № 19 · класс Geocoding"
+                               TextColor="White" FontSize="16" FontAttributes="Bold" />
+                        <Label Text="Моргунов Ф. · группа 15.27Д-БИ06/25м"
+                               TextColor="White" FontSize="15" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 1. Прямое геокодирование: адрес → координаты -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="1. Адрес → координаты" Style="{StaticResource CardTitle}" />
+                        <Label Text="GetLocationsAsync(address)" Style="{StaticResource Hint}" />
+                        <Entry x:Name="AddressEntry"
+                               Placeholder="Введите адрес"
+                               Text="Москва, Стремянный переулок, 36" />
+                        <Button Text="Найти координаты" Clicked="OnGeocodeClicked" />
+                        <Label x:Name="LocationsLabel" Style="{StaticResource Value}" />
+                        <Button x:Name="UseCoordsButton"
+                                Text="Подставить координаты в п. 2"
+                                BackgroundColor="{StaticResource Muted}"
+                                IsVisible="False"
+                                Clicked="OnUseCoordsClicked" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 2. Обратное геокодирование: координаты → адрес -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="2. Координаты → адрес" Style="{StaticResource CardTitle}" />
+                        <Label Text="GetPlacemarksAsync(latitude, longitude)" Style="{StaticResource Hint}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Entry x:Name="LatitudeEntry" Placeholder="Широта" Keyboard="Numeric" Text="55.727330" />
+                            <Entry x:Name="LongitudeEntry" Grid.Column="1" Placeholder="Долгота" Keyboard="Numeric" Text="37.627720" />
+                        </Grid>
+                        <Button Text="Найти адрес" Clicked="OnReverseGeocodeClicked" />
+
+                        <!-- Свойства объекта Placemark -->
+                        <Grid x:Name="PlacemarkGrid"
+                              ColumnDefinitions="Auto,*"
+                              ColumnSpacing="12"
+                              RowSpacing="4"
+                              IsVisible="False" />
+                        <Label x:Name="PlacemarkEmptyLabel" Style="{StaticResource Value}" IsVisible="False" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 3. Расстояние между двумя адресами -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="3. Расстояние между адресами" Style="{StaticResource CardTitle}" />
+                        <Label Text="GetLocationsAsync × 2 + Location.CalculateDistance" Style="{StaticResource Hint}" />
+                        <Entry x:Name="FromEntry" Placeholder="Откуда" Text="Москва, Красная площадь" />
+                        <Entry x:Name="ToEntry" Placeholder="Куда" Text="Санкт-Петербург, Дворцовая площадь" />
+                        <Button Text="Рассчитать расстояние" Clicked="OnDistanceClicked" />
+                        <Label x:Name="DistanceLabel" Style="{StaticResource Value}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label x:Name="ErrorLabel"
+                       TextColor="{StaticResource Danger}"
+                       FontSize="14"
+                       IsVisible="False" />
+
+                <Label Style="{StaticResource Hint}"
+                       Text="Нужен доступ в интернет. На Android работает без настройки; на Windows службе геокодирования нужен ключ карт (см. MauiProgram.cs)." />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
